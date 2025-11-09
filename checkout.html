@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<title>Checkout – Delivery Address | FreshDrop Fruits</title>
+
+<style>
+  :root{
+    --accent:#2f9e58;
+    --accent-dark:#1f7a38;
+    --bg:#f6fff4;
+    --card:#ffffff;
+    --muted:#666;
+  }
+
+body {
+  font-family: Arial, sans-serif;
+background-image: linear-gradient(135deg, #e8fce6 0%, #f6fff4 40%, #dff7df 100%),
+                  radial-gradient(rgba(47, 158, 88, 0.05) 1px, transparent 1px);
+background-size: 100%, 24px 24px;
+
+  background-attachment: fixed;
+  padding: 20px;
+
+}
+
+
+  h1{
+    text-align:center;
+    margin-bottom:20px;
+    color: var(--accent-dark);
+  }
+  h1::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: var(--accent);
+  margin: 8px auto 0;
+  border-radius: 3px;
+}
+
+
+  .container{
+    max-width:900px;
+    margin:0 auto;
+    background: var(--card);
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+    display:flex;
+    gap:25px;
+    flex-wrap:wrap;
+  }
+
+  /* Address form */
+  .form-box{
+    flex:1 1 350px;
+  }
+  .form-box h2{ color:var(--accent-dark); margin-bottom:12px; }
+  label{font-size:14px; color:var(--muted); display:block; margin-bottom:2px;}
+  input, textarea{
+    width:100%; padding:10px;
+    border:1px solid #d7e8d4;
+    border-radius:8px;
+    margin-bottom:10px;
+  }
+  textarea{ resize:none; height:90px; }
+
+  /* Summary section */
+  .summary{
+    flex:1 1 250px;
+    background:#e6f9e7;
+    padding:16px;
+    border-radius:10px;
+    border:1px solid rgba(0,0,0,0.05);
+  }
+  .summary h3{ color:var(--accent-dark); }
+  .summary-item{
+    display:flex; justify-content:space-between;
+    padding:6px 0; border-bottom:1px solid rgba(0,0,0,0.06);
+  }
+  .total{
+    font-size:18px; font-weight:700;
+    display:flex; justify-content:space-between;
+    padding-top:10px; color:var(--accent-dark);
+  }
+
+  .btn{
+    background:var(--accent);
+    color:#fff;
+    width:100%; padding:14px;
+    border:0; border-radius:10px;
+    font-weight:700; 
+    margin-top:15px;
+    cursor:pointer;
+  }
+  .btn:hover{ background:var(--accent-dark); }
+
+  .back-btn {
+    background: transparent;
+    color: var(--accent-dark);
+    border: 1px solid var(--accent);
+    margin-bottom: 10px;
+  }
+  .back-btn:hover {
+    background: var(--accent);
+    color: #fff;
+  }
+
+</style>
+</head>
+
+<body>
+
+<h1>Checkout – Enter Delivery Details</h1>
+
+<div class="container">
+
+  <!-- Address Form -->
+  <div class="form-box">
+    <h2>Delivery Address</h2>
+
+    <label>Full Name</label>
+    <input type="text" id="name" placeholder="Enter your full name" required>
+
+    <label>Mobile Number</label>
+    <input type="text" id="mobile" placeholder="Enter mobile number" required>
+
+    <label>Complete Address</label>
+    <textarea id="address" placeholder="House Number, Area, Street..." required></textarea>
+
+    <label>City</label>
+    <input type="text" id="city" placeholder="City name" required>
+
+    <label>Pincode</label>
+    <input type="text" id="pincode" placeholder="Enter pincode" required>
+
+    <button class="btn" onclick="placeOrder()">Proceed To Whatsapp <i class="fab fa-whatsapp"></i></button>
+    <button class="btn back-btn" onclick="goBack()">← Back</button>
+
+  </div>
+
+  <!-- Order Summary -->
+  <div class="summary">
+    <h3>Order Summary</h3>
+    <div id="summaryList"></div>
+    <div class="total">
+      <span>Total</span>
+      <span id="summaryTotal">₹0</span>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Load cart from localStorage
+const cartKey = "destro_cart_v2";
+let cart = JSON.parse(localStorage.getItem(cartKey)) || {};
+
+function formatCurrency(n){ return '₹'+Number(n).toFixed(0) }
+
+function loadSummary(){
+  const container = document.getElementById("summaryList");
+  const items = Object.values(cart);
+  
+  if(!items.length){
+    container.innerHTML = `<p>No items in cart.</p>`;
+    return;
+  }
+
+  let html = "";
+  let total = 0;
+
+  items.forEach(i=>{
+    html += `<div class="summary-item">
+              <span>${i.name} × ${i.qty}</span>
+              <span>${formatCurrency(i.qty*i.price)}</span>
+            </div>`;
+    total += i.qty * i.price;
+  });
+
+  container.innerHTML = html;
+  document.getElementById("summaryTotal").textContent = formatCurrency(total);
+}
+
+// Form Submit
+function placeOrder() {
+    const userInfo = {
+        name: document.getElementById("name").value,
+        mobile: document.getElementById("mobile").value,
+        address: document.getElementById("address").value,
+        city: document.getElementById("city").value,
+        pincode: document.getElementById("pincode").value
+    };
+
+    localStorage.setItem("destro_user_info", JSON.stringify(userInfo));
+
+      const items = Object.values(cart).map(i => `${i.name} × ${i.qty} = ₹${i.qty*i.price}`).join(', ');
+      const total = document.getElementById("summaryTotal").textContent;
+      const orderId = "ORD" + Date.now(); // unique ID using timestamp
+
+      // Send to Google Sheet
+      fetch("https://script.google.com/macros/s/AKfycbx62JvSFCuOZqX7XxYniCA8THOYnnezXG5ofeDiQ1GxS_nGX1ifTsUKXdpYX-t3mF8Q/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+              orderId,
+              ...userInfo,
+              items,
+              total
+          })
+      });
+
+    // format WhatsApp message
+    const msg = `*New Order from FreshDrop Fruits*%0A%0A` +
+                `👤 Name: ${userInfo.name}%0A` +
+                `📞 Mobile: ${userInfo.mobile}%0A` +
+                `🏠 Address: ${userInfo.address}, ${userInfo.city} - ${userInfo.pincode}%0A%0A` +
+                `🛒 *Order Summary*:%0A` +
+                Object.values(cart).map(i => `${i.name} × ${i.qty} = ₹${i.qty*i.price}`).join('%0A') +
+                `%0A%0A💰 *Total:* ${document.getElementById("summaryTotal").textContent}`;
+
+    // replace with your phone number in international format (no + or spaces)
+    const phone = "918527832902";  // example: 91 for India + your number
+
+    // open WhatsApp chat with message
+    window.open(`https://wa.me/${phone}?text=${msg}`, "_blank");
+
+    // Redirect to success page (after 2 seconds for smoother UX)
+setTimeout(() => {
+  window.location.href = "success.html";
+}, 2000);
+}
+
+loadSummary();
+
+function goBack() {
+  window.history.back(); // takes user to previous page (cart or wherever they came from)
+}
+
+</script>
+
+</body>
+</html>

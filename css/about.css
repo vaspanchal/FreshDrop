@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Oleo+Script+Swash+Caps&display=swap');
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  background: linear-gradient(135deg, #f0fff4, #e8f9ea);
+  color: #1f3b2d;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+body.fade-in { opacity: 1; }
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 28px;
+  background: linear-gradient(90deg, #f0fff4, #e8f9ea);
+  border-bottom: 1px solid rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  box-shadow: 0 7px 15px #b8f2c6;
+}
+header .brand {
+  font-family: "Oleo Script Swash Caps", cursive;
+  font-size: 45px;
+  color: #1f7a38;
+  text-decoration: none;
+}
+header ul {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+  margin: 0;
+  padding: 0;
+}
+header ul li a {
+  color: #1f3b2d;
+  text-decoration: none;
+  font-weight: 500;
+  position: relative;
+  transition: color 0.3s;
+}
+header ul li a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 100%;
+  height: 2px;
+  background-color: #2aa44a;
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+  transform-origin: right;
+}
+header ul li a:hover::after,
+header ul li a.active::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+header ul li a:hover { color: #2aa44a; }
+
+.page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80vh;
+  padding: 40px 20px;
+}
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 40px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  max-width: 750px;
+  width: 100%;
+}
+h2 {
+  margin-top: 0;
+  color: #1f7a38;
+  font-size: 2em;
+}
+.muted {
+  color: #666;
+  margin-bottom: 20px;
+}
+p {
+  line-height: 1.7;
+  margin-bottom: 15px;
+}
+.cta {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+.btn {
+  background-color: #2aa44a;
+  color: white;
+  border: none;
+  padding: 10px 22px;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+}
+.btn:hover { background-color: #1f7a38; }
+.btn.outline {
+  background: transparent;
+  border: 1.5px solid #2aa44a;
+  color: #2aa44a;
+}
+.btn.outline:hover {
+  background-color: #2aa44a;
+  color: #fff;
+}
+footer {
+  text-align: center;
+  padding: 15px;
+  color: #555;
+  font-size: 14px;
+  background: #f4fff8;
+}

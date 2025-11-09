@@ -1,0 +1,17 @@
+[
+  { "id": "apple-01", "name": "Red Apple", "price": 60, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTlkKG0nAyY8F_jWnfYO3mKbyprP_jlMwpv_w&s", "category": "others", "desc": "Crisp, sweet & full of vitamins." },
+  { "id": "orange-01", "name": "Sweet Orange", "price": 50, "img": "https://png.pngtree.com/png-vector/20240218/ourmid/pngtree-fresh-single-orange-fruit-isolated-on-transparent-background-png-image_11750432.png", "category": "citrus", "desc": "Juicy and packed with Vitamin C." },
+  { "id": "banana-01", "name": "Yellow Banana", "price": 40, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRhLWOljQjp3TLsLWQXVLM3W_YGeowAf1yKhQ&s", "category": "tropical", "desc": "Perfect energy snack, rich in potassium." },
+  { "id": "grapes-01", "name": "Green Grapes", "price": 120, "img": "https://png.pngtree.com/png-vector/20240626/ourmid/pngtree-red-grapes-with-green-leaves-png-image_12892545.png", "category": "berries", "desc": "Fresh bunches bursting with flavor." },
+  { "id": "mango-01", "name": "Alphonso Mango", "price": 180, "img": "https://png.pngtree.com/png-vector/20250303/ourmid/pngtree-ripe-mango-fruit-with-leaf-for-healthy-snack-png-image_15699037.png", "category": "tropical", "desc": "King of fruits, super sweet." },
+  { "id": "lemon-01", "name": "Fresh Lemon", "price": 20, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROwT9OkP2FdCfHPhEot-QdV1izN09-gnKZ5g&s", "category": "citrus", "desc": "Sour & zesty." },
+  { "id": "pineapple-01", "name": "Pineapple", "price": 150, "img": "https://png.pngtree.com/png-vector/20240129/ourmid/pngtree-pineapple-png-with-ai-generated-png-image_11568478.png", "category": "tropical", "desc": "Tangy & tropical." },
+  { "id": "strawberry-01", "name": "Strawberry", "price": 200, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQhAkzP32CY13-xS2hseMd3HZxts4QXhUksPg&s", "category": "berries", "desc": "Sweet and fragrant." },
+  { "id": "kiwi-01", "name": "Green Kiwi", "price": 90, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR_yEaf7z8MLpXApCHpYVlEIMJDX8_5EGa27A&s", "category": "others", "desc": "Tart and nutritious." },
+  { "id": "papaya-01", "name": "Papaya", "price": 70, "img": "https://png.pngtree.com/png-clipart/20241007/original/pngtree-ripe-papaya-nutritious-and-flavorful-tropical-fruit-png-image_16223570.png", "category": "tropical", "desc": "Smooth & soft texture." },
+  { "id": "blueberry-01", "name": "Blueberry", "price": 250, "img": "https://png.pngtree.com/png-vector/20250311/ourmid/pngtree-blueberries-png-image_15758978.png", "category": "berries", "desc": "Tiny antioxidant powerhouses." },
+  { "id": "pomegranate-01", "name": "Pomegranate", "price": 160, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8Dh3CqqHW2f86kWWhG4HuphEWA62bKaWkSA&s", "category": "others", "desc": "Juicy ruby seeds." },
+  { "id": "watermelon-01", "name": "Watermelon", "price": 120, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSQGGkkCSgN802KH3_irjwdYpIeFC6jDUtFMA&s", "category": "others", "desc": "Refreshing & hydrating." },
+  { "id": "mandarin-01", "name": "Mandarin", "price": 55, "img": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRFcMlG5WCy2jfaUH8UCpwhQ3egkm10pWa1lA&s", "category": "citrus", "desc": "Sweet little citrus." },
+  { "id": "avocado-01", "name": "Avocado", "price": 140, "img": "https://png.pngtree.com/png-clipart/20231003/original/pngtree-avocado-png-avocado-fruit-ai-generated-png-image_13246237.png", "category": "others", "desc": "Creamy and healthy fats." }
+]

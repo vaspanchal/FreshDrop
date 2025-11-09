@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — FreshDrop</title>
+  <link rel="stylesheet" href="css/about.css" />
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">FreshDrop</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="about.html" class="active">About</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="page">
+      <div class="card">
+        <h2>About FreshDrop</h2>
+        <p class="muted">Your one-stop destination for quality and affordability.</p>
+
+        <p>
+          Welcome to <strong>FreshDrop</strong> — a small independent online store built with a mission to make your shopping experience easy, quick, and delightful. 
+          We focus on <em>value, trust, and style</em>, offering products handpicked with attention to detail.
+        </p>
+
+        <p>
+          Our journey began with a simple idea — to create an online store that feels personal, not corporate. 
+          Every item here is carefully curated, and we’re constantly improving based on your feedback.
+        </p>
+
+        <p>
+          We’re passionate about using clean design and minimal interfaces to help customers shop with comfort. 
+          No unnecessary clutter, no confusing navigation — just a modern, lightweight experience.
+        </p>
+
+        <div class="cta">
+          <a href="index.html#products" class="btn">Explore Products</a>
+          <a href="contact.html" class="btn outline">Contact Us</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 FreshDrop. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Smooth page transition (same as contact)
+    document.addEventListener("DOMContentLoaded", () => {
+      document.body.classList.add("fade-in");
+      document.querySelectorAll("a").forEach(link => {
+        if (link.hostname === window.location.hostname) {
+          link.addEventListener("click", function(e) {
+            const href = this.getAttribute("href");
+            if (!href.startsWith("#") && href !== "") {
+              e.preventDefault();
+              document.body.classList.remove("fade-in");
+              document.body.style.opacity = 0;
+              setTimeout(() => (window.location.href = href), 400);
+            }
+          });
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>

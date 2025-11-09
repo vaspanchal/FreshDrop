@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <title>Contact | FreshDrop Fruits</title>
+
+  <!-- Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Oleo+Script+Swash+Caps:wght@400;700&display=swap" rel="stylesheet">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+  <header>
+    <a class="brand" href="index.html">FreshDrop</a>
+    <nav>
+      <ul>
+        <li><a href="index.html#home">Home</a></li>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="contact-page">
+      <div class="card">
+        <h2>Contact Us</h2>
+        <p class="muted">Send us a message — it’ll open WhatsApp with a pre-filled text so it reaches us directly.</p>
+
+        <form id="contact-form">
+          <div class="row">
+            <input type="text" id="visitor-name" placeholder="Your name" required />
+            <input type="email" id="visitor-email" placeholder="Your email (optional)" />
+          </div>
+
+          <textarea id="visitor-msg" placeholder="Write your message..." required></textarea>
+
+          <div class="row">
+            <button class="btn" type="submit"><i class="fab fa-whatsapp"></i> Send via WhatsApp </button>
+          </div>
+
+          <p class="note">Note: Clicking ‘Send’ opens WhatsApp Web or your WhatsApp app with your message prefilled.</p>
+        </form>
+
+        <!-- Hidden success message -->
+        <div id="thankyou-box" class="thankyou" style="display: none;">
+        <h3>Thank you for contacting us! 💚</h3>
+        <p>We’ve received your message and will reach out soon.</p>
+        <button class="btn" onclick="window.location.href='index.html'">Back to Home</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+  document.getElementById("contact-form").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("visitor-name").value.trim();
+    const email = document.getElementById("visitor-email").value.trim();
+    const msg = document.getElementById("visitor-msg").value.trim();
+    const phone = '918527832902'
+
+    const fullMsg = `Hello! I'm ${name}${email ? " (" + email + ")" : ""}. %0A%0A${msg}`;
+    const whatsappUrl = `https://wa.me/${phone}?text=${fullMsg}`;
+    window.open(whatsappUrl, "_blank");
+
+      // Hide the form and show thank you message
+    document.getElementById("contact-form").style.display = "none";
+    document.getElementById("thankyou-box").style.display = "block";
+  });
+
+
+
+  // transition bw pages
+document.addEventListener("DOMContentLoaded", () => {
+  // Fade in the page when loaded
+  document.body.classList.add("fade-in");
+  
+  // Fade out before leaving
+  document.querySelectorAll('a').forEach(link => {
+    if (link.hostname === window.location.hostname) {  // only internal links
+      link.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (!href.startsWith("#") && href !== "") {
+          e.preventDefault();
+          document.body.classList.remove("fade-in");
+          document.body.style.opacity = 0;
+          setTimeout(() => { window.location.href = href; }, 400); // wait for fade
+        }
+      });
+    }
+  });
+});
+  </script>
+
+</body>
+</html>

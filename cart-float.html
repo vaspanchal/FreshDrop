@@ -1,0 +1,69 @@
+<!-- cart-float.html -->
+<head>
+    <style>
+        .floating-cart {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  background: #ff6600;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  transition: transform 0.3s ease, background 0.3s ease;
+}
+
+.floating-cart:hover {
+  transform: scale(1.1);
+  background: #e85a00;
+}
+
+.floating-cart img {
+  width: 28px;
+  height: 28px;
+  filter: invert(1);
+}
+
+#cart-count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  background: #fff;
+  color: #ff6600;
+  border-radius: 50%;
+  padding: 2px 6px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+    </style>
+</head>
+
+<body>
+<div class="floating-cart" id="floatingCart">
+  <img src="cart-icon.png" alt="Cart" />
+  <span id="cart-count">0</span>
+</div>
+
+<script>
+  // Hide this button if on index page
+  if (window.location.pathname.includes("index.html") || window.location.pathname === "/") {
+    document.getElementById("#cartSidebar").style.display = "none";
+  }
+
+  // Redirect to cart page when clicked
+  document.getElementById("floatingCart").addEventListener("click", () => {
+    window.location.href = "checkout.html"; // change to your cart page
+  });
+
+  // Optional: if you store cart count in localStorage
+  const cart = JSON.parse(localStorage.getItem("cart") || "[]");
+  document.getElementById("cart-count").textContent = cart.length;
+</script>
+</body>
+
